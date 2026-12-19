@@ -1,0 +1,4469 @@
+{
+  "schemaVersion": "0.4.0",
+  "version": "0.1.0",
+  "title": "Harbor Mystery (MVP Graybox)",
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "verbs": [
+    {
+      "id": "walk",
+      "label": "Walk to",
+      "isDefault": true,
+      "hidden": true
+    },
+    {
+      "id": "look",
+      "label": "Look at",
+      "shortcut": "L"
+    },
+    {
+      "id": "pick",
+      "label": "Pick up",
+      "shortcut": "P"
+    },
+    {
+      "id": "use",
+      "label": "Use",
+      "shortcut": "U",
+      "supportsItem": true
+    },
+    {
+      "id": "talk",
+      "label": "Talk to",
+      "shortcut": "T"
+    }
+  ],
+  "items": {
+    "rusty_key": {
+      "id": "rusty_key",
+      "label": "Rusty Key",
+      "description": "An old brass key covered in salt crust.",
+      "lineId": "sam_item_rusty_key",
+      "color": "#d4a038",
+      "icon": "assets/items/rusty_key.png"
+    },
+    "padlock_key": {
+      "id": "padlock_key",
+      "label": "Padlock Key",
+      "description": "A small steel key marked 'SUPPLY LOCKER'.",
+      "lineId": "sam_item_padlock_key",
+      "color": "#cbd5e1",
+      "icon": "assets/items/padlock_key.png"
+    },
+    "fuse": {
+      "id": "fuse",
+      "label": "Spare Fuse",
+      "description": "A heavy-duty 30A glass fuse.",
+      "lineId": "sam_item_fuse",
+      "color": "#58c4dd",
+      "icon": "assets/items/fuse.png"
+    },
+    "oil_can": {
+      "id": "oil_can",
+      "label": "Oil Can",
+      "description": "A dented tin oil can from the harbor dock.",
+      "lineId": "sam_item_oil_can",
+      "color": "#eab308",
+      "icon": "assets/items/oil_can.png"
+    },
+    "flashlight": {
+      "id": "flashlight",
+      "label": "Flashlight",
+      "description": "A heavy-duty harbor flashlight.",
+      "lineId": "sam_item_flashlight",
+      "color": "#f59e0b",
+      "icon": "assets/items/flashlight.png"
+    },
+    "keyboard": {
+      "id": "keyboard",
+      "label": "Keyboard",
+      "description": "A wireless black mechanical keyboard from the studio desk.",
+      "lineId": "sam_item_keyboard",
+      "color": "#38bdf8",
+      "icon": "assets/items/keyboard.png"
+    }
+  },
+  "actors": {
+    "sam": {
+      "id": "sam",
+      "label": "Sam",
+      "room": "studio",
+      "pos": {
+        "x": 470,
+        "y": 470
+      },
+      "size": {
+        "w": 60,
+        "h": 162
+      },
+      "facing": "left",
+      "color": "#4ea8de",
+      "speechColor": "#7dd3fc",
+      "sprite": {
+        "frameWidth": 200,
+        "frameHeight": 448,
+        "clips": {
+          "idle_down": {
+            "image": "assets/actors/sam/idle-down.png",
+            "frames": 1,
+            "fps": 1
+          },
+          "idle_right": {
+            "image": "assets/actors/sam/idle-right.png",
+            "frames": 1,
+            "fps": 1
+          },
+          "idle_left": {
+            "image": "assets/actors/sam/idle-right.png",
+            "frames": 1,
+            "fps": 1,
+            "flipX": true
+          },
+          "idle_up": {
+            "image": "assets/actors/sam/idle-up.png",
+            "frames": 1,
+            "fps": 1
+          },
+          "use_right": {
+            "image": "assets/actors/sam/use-right.png",
+            "frames": 2,
+            "fps": 6,
+            "loop": false,
+            "frameWidth": 320,
+            "frameHeight": 448
+          },
+          "use_left": {
+            "image": "assets/actors/sam/use-right.png",
+            "frames": 2,
+            "fps": 6,
+            "loop": false,
+            "flipX": true,
+            "frameWidth": 320,
+            "frameHeight": 448
+          },
+          "use_up": {
+            "image": "assets/actors/sam/use-up.png",
+            "frames": 2,
+            "fps": 6,
+            "loop": false,
+            "frameWidth": 320,
+            "frameHeight": 448
+          },
+          "talk_right": {
+            "image": "assets/actors/sam/talk-right.png",
+            "frames": 3,
+            "fps": 7
+          },
+          "talk_left": {
+            "image": "assets/actors/sam/talk-right.png",
+            "frames": 3,
+            "fps": 7,
+            "flipX": true
+          },
+          "walk_right": {
+            "image": "assets/actors/sam/walk-right.png",
+            "frames": 4,
+            "fps": 8,
+            "frameWidth": 240,
+            "frameHeight": 448
+          },
+          "walk_left": {
+            "image": "assets/actors/sam/walk-right.png",
+            "frames": 4,
+            "fps": 8,
+            "flipX": true,
+            "frameWidth": 240,
+            "frameHeight": 448
+          },
+          "walk_down": {
+            "image": "assets/actors/sam/walk-down.png",
+            "frames": 4,
+            "fps": 8
+          },
+          "walk_up": {
+            "image": "assets/actors/sam/walk-up.png",
+            "frames": 4,
+            "fps": 8
+          },
+          "talk_down": {
+            "image": "assets/actors/sam/talk-down.png",
+            "frames": 3,
+            "fps": 7
+          }
+        }
+      }
+    },
+    "sarah": {
+      "id": "sarah",
+      "label": "Sarah",
+      "room": "dock",
+      "pos": {
+        "x": 680,
+        "y": 395
+      },
+      "size": {
+        "w": 56,
+        "h": 156
+      },
+      "facing": "left",
+      "color": "#e07a5f",
+      "speechColor": "#fda4af",
+      "walkTo": {
+        "x": 620,
+        "y": 410
+      },
+      "sprite": {
+        "frameWidth": 200,
+        "frameHeight": 448,
+        "clips": {
+          "idle_left": {
+            "image": "assets/actors/sarah/idle-left.png",
+            "frames": 1,
+            "fps": 1
+          },
+          "idle_right": {
+            "image": "assets/actors/sarah/idle-left.png",
+            "frames": 1,
+            "fps": 1,
+            "flipX": true
+          },
+          "idle_down": {
+            "image": "assets/actors/sarah/idle-down.png",
+            "frames": 1,
+            "fps": 1
+          },
+          "idle_up": {
+            "image": "assets/actors/sarah/idle-up.png",
+            "frames": 1,
+            "fps": 1
+          },
+          "talk_left": {
+            "image": "assets/actors/sarah/talk-left.png",
+            "frames": 3,
+            "fps": 7
+          },
+          "talk_right": {
+            "image": "assets/actors/sarah/talk-left.png",
+            "frames": 3,
+            "fps": 7,
+            "flipX": true
+          }
+        }
+      }
+    }
+  },
+  "stateDefaults": {
+    "currentRoom": "studio",
+    "activeActor": "sam",
+    "startScreenId": "title",
+    "pauseScreenId": "pause",
+    "flags": {
+      "key_taken": false,
+      "red_box_open": false,
+      "oil_can_taken": false,
+      "locker_unlocked": false,
+      "locker_open": false,
+      "fuse_taken": false,
+      "flashlight_taken": false,
+      "generator_powered": false,
+      "seen_ferry_arrival": false,
+      "asked_sarah_about_fuse": false,
+      "keyboard_taken": false
+    },
+    "inventories": {
+      "sam": []
+    }
+  },
+  "rooms": {
+    "shed": {
+      "id": "shed",
+      "title": "Generator Shed",
+      "grayboxColor": "#232832",
+      "backgroundImage": "assets/rooms/shed.jpg",
+      "ambient": "harbor_wind",
+      "ambientVariants": [
+        {
+          "conditions": {
+            "op": "flagEquals",
+            "flag": "generator_powered",
+            "value": true
+          },
+          "sound": "generator_hum"
+        }
+      ],
+      "backgroundVariants": [
+        {
+          "conditions": {
+            "op": "flagEquals",
+            "flag": "generator_powered",
+            "value": true
+          },
+          "image": "assets/rooms/shed-powered.jpg"
+        }
+      ],
+      "depthScale": {
+        "minY": 375,
+        "maxY": 532,
+        "minScale": 0.78,
+        "maxScale": 1.08
+      },
+      "walkAreas": {
+        "includePolygons": [
+          [
+            [
+              0,
+              443
+            ],
+            [
+              155,
+              378
+            ],
+            [
+              770,
+              378
+            ],
+            [
+              960,
+              448
+            ],
+            [
+              960,
+              532
+            ],
+            [
+              0,
+              532
+            ]
+          ]
+        ],
+        "excludePolygons": [
+          [
+            [
+              384,
+              395
+            ],
+            [
+              565,
+              395
+            ],
+            [
+              565,
+              434
+            ],
+            [
+              384,
+              434
+            ]
+          ]
+        ]
+      },
+      "foregroundAreas": [
+        {
+          "id": "workbench_top",
+          "label": "Workbench Top",
+          "polygon": [
+            [
+              392,
+              355
+            ],
+            [
+              554,
+              355
+            ],
+            [
+              569,
+              371
+            ],
+            [
+              569,
+              381
+            ],
+            [
+              559,
+              392
+            ],
+            [
+              390,
+              392
+            ],
+            [
+              380,
+              381
+            ],
+            [
+              380,
+              371
+            ]
+          ],
+          "depthY": 395,
+          "color": "#5c4b3b",
+          "clipFromBackground": true
+        }
+      ],
+      "props": [
+        {
+          "id": "workbench",
+          "label": "Workbench",
+          "zOrder": 10,
+          "polygon": [
+            [
+              392,
+              355
+            ],
+            [
+              554,
+              355
+            ],
+            [
+              569,
+              371
+            ],
+            [
+              569,
+              381
+            ],
+            [
+              559,
+              381
+            ],
+            [
+              559,
+              431
+            ],
+            [
+              390,
+              431
+            ],
+            [
+              390,
+              381
+            ],
+            [
+              380,
+              381
+            ],
+            [
+              380,
+              371
+            ]
+          ],
+          "walkTo": {
+            "x": 523,
+            "y": 461
+          },
+          "facing": "up",
+          "color": "#5c4b3b",
+          "bakedInBackground": true
+        },
+        {
+          "id": "rusty_key",
+          "label": "Rusty Key",
+          "zOrder": 175,
+          "polygon": [
+            [
+              448,
+              372
+            ],
+            [
+              468,
+              364
+            ],
+            [
+              492,
+              372
+            ],
+            [
+              492,
+              384
+            ],
+            [
+              468,
+              392
+            ],
+            [
+              448,
+              384
+            ]
+          ],
+          "walkTo": {
+            "x": 449,
+            "y": 448
+          },
+          "facing": "up",
+          "color": "#d4a038",
+          "secondaryVerb": "pick",
+          "visibleConditions": {
+            "op": "flagEquals",
+            "flag": "key_taken",
+            "value": false
+          }
+        },
+        {
+          "id": "fuse_box",
+          "label": "Fuse Box",
+          "zOrder": 15,
+          "polygon": [
+            [
+              144,
+              220
+            ],
+            [
+              181,
+              220
+            ],
+            [
+              181,
+              212
+            ],
+            [
+              249,
+              212
+            ],
+            [
+              249,
+              235
+            ],
+            [
+              263,
+              237
+            ],
+            [
+              263,
+              248
+            ],
+            [
+              249,
+              250
+            ],
+            [
+              249,
+              304
+            ],
+            [
+              144,
+              303
+            ]
+          ],
+          "walkTo": {
+            "x": 215,
+            "y": 388
+          },
+          "facing": "up",
+          "color": "#6f7d8c",
+          "bakedInBackground": true
+        },
+        {
+          "id": "flashlight",
+          "label": "Flashlight",
+          "zOrder": 179,
+          "polygon": [
+            [
+              205,
+              380
+            ],
+            [
+              262,
+              380
+            ],
+            [
+              282,
+              396
+            ],
+            [
+              282,
+              434
+            ],
+            [
+              260,
+              438
+            ],
+            [
+              189,
+              434
+            ],
+            [
+              189,
+              406
+            ]
+          ],
+          "walkTo": {
+            "x": 175,
+            "y": 430
+          },
+          "facing": "right",
+          "color": "#f59e0b",
+          "image": "assets/props/flashlight.png",
+          "secondaryVerb": "pick",
+          "visibleConditions": {
+            "op": "flagEquals",
+            "flag": "flashlight_taken",
+            "value": false
+          },
+          "spriteBounds": {
+            "x": 189,
+            "y": 380,
+            "w": 93,
+            "h": 58
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "harbor_poster",
+          "label": "Harbor Notice",
+          "zOrder": 10,
+          "polygon": [
+            [
+              604,
+              201
+            ],
+            [
+              678,
+              207
+            ],
+            [
+              692,
+              223
+            ],
+            [
+              685,
+              286
+            ],
+            [
+              599,
+              278
+            ]
+          ],
+          "walkTo": {
+            "x": 645,
+            "y": 386
+          },
+          "facing": "up",
+          "color": "rgba(148, 163, 184, 0.35)"
+        },
+        {
+          "id": "lamp_1",
+          "label": "Ceiling Lamp",
+          "zOrder": 20,
+          "polygon": [
+            [
+              448,
+              170
+            ],
+            [
+              481,
+              148
+            ],
+            [
+              510,
+              173
+            ],
+            [
+              494,
+              182
+            ],
+            [
+              495,
+              208
+            ],
+            [
+              472,
+              210
+            ],
+            [
+              465,
+              185
+            ]
+          ],
+          "walkTo": {
+            "x": 375,
+            "y": 467
+          },
+          "facing": "up",
+          "color": "#f59e0b"
+        }
+      ],
+      "exits": [
+        {
+          "id": "door_to_dock",
+          "label": "Harbor Door",
+          "zOrder": 10,
+          "polygon": [
+            [
+              808,
+              392
+            ],
+            [
+              808,
+              224
+            ],
+            [
+              815,
+              200
+            ],
+            [
+              832,
+              184
+            ],
+            [
+              852,
+              179
+            ],
+            [
+              874,
+              184
+            ],
+            [
+              889,
+              202
+            ],
+            [
+              895,
+              226
+            ],
+            [
+              895,
+              422
+            ]
+          ],
+          "walkTo": {
+            "x": 820,
+            "y": 415
+          },
+          "targetRoom": "dock",
+          "spawnPoint": {
+            "x": 150,
+            "y": 440
+          },
+          "facing": "right",
+          "color": "#4a6fa5",
+          "bakedInBackground": true
+        }
+      ]
+    },
+    "dock": {
+      "id": "dock",
+      "title": "Harbor Dock",
+      "ambient": "harbor_wind",
+      "onEnter": [
+        {
+          "id": "dock_ferry_arrival_line",
+          "conditions": {
+            "all": [
+              {
+                "op": "flagEquals",
+                "flag": "generator_powered",
+                "value": true
+              },
+              {
+                "op": "flagEquals",
+                "flag": "seen_ferry_arrival",
+                "value": false
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "setFlag",
+              "flag": "seen_ferry_arrival",
+              "value": true
+            },
+            {
+              "type": "say",
+              "actor": "sam",
+              "lineId": "sam_dock_ferry_arrived",
+              "text": "Look! The ferry arrived!"
+            }
+          ]
+        }
+      ],
+      "grayboxColor": "#1d2a35",
+      "backgroundImage": "assets/rooms/dock.jpg",
+      "backgroundVariants": [
+        {
+          "conditions": {
+            "op": "flagEquals",
+            "flag": "generator_powered",
+            "value": true
+          },
+          "image": "assets/rooms/dock-powered.jpg"
+        }
+      ],
+      "depthScale": {
+        "minY": 310,
+        "maxY": 520,
+        "minScale": 0.66,
+        "maxScale": 1.06
+      },
+      "walkAreas": {
+        "includePolygons": [
+          [
+            [
+              45,
+              515
+            ],
+            [
+              75,
+              434
+            ],
+            [
+              188,
+              386
+            ],
+            [
+              260,
+              382
+            ],
+            [
+              548,
+              382
+            ],
+            [
+              548,
+              388
+            ],
+            [
+              768,
+              388
+            ],
+            [
+              768,
+              406
+            ],
+            [
+              822,
+              416
+            ],
+            [
+              856,
+              412
+            ],
+            [
+              915,
+              436
+            ],
+            [
+              915,
+              520
+            ],
+            [
+              520,
+              520
+            ]
+          ]
+        ],
+        "excludePolygons": [
+          [
+            [
+              332,
+              405
+            ],
+            [
+              488,
+              405
+            ],
+            [
+              494,
+              428
+            ],
+            [
+              356,
+              436
+            ],
+            [
+              332,
+              414
+            ]
+          ],
+          [
+            [
+              190,
+              502
+            ],
+            [
+              638,
+              494
+            ],
+            [
+              638,
+              524
+            ],
+            [
+              190,
+              524
+            ]
+          ]
+        ]
+      },
+      "foregroundAreas": [
+        {
+          "id": "dock_rail_post_left",
+          "label": "Guardrail Left Post",
+          "polygon": [
+            [
+              194,
+              391
+            ],
+            [
+              234,
+              390
+            ],
+            [
+              237,
+              540
+            ],
+            [
+              195,
+              540
+            ],
+            [
+              195,
+              461
+            ],
+            [
+              188,
+              460
+            ],
+            [
+              188,
+              417
+            ],
+            [
+              194,
+              415
+            ]
+          ],
+          "depthY": 525,
+          "color": "rgba(74, 96, 118, 0.72)",
+          "clipFromBackground": true
+        },
+        {
+          "id": "dock_rail_post_mid",
+          "label": "Guardrail Middle Post",
+          "polygon": [
+            [
+              405,
+              429
+            ],
+            [
+              435,
+              429
+            ],
+            [
+              435,
+              540
+            ],
+            [
+              405,
+              540
+            ]
+          ],
+          "depthY": 525,
+          "color": "rgba(74, 96, 118, 0.72)",
+          "clipFromBackground": true
+        },
+        {
+          "id": "dock_rail_post_right",
+          "label": "Guardrail Right Post",
+          "polygon": [
+            [
+              599,
+              431
+            ],
+            [
+              628,
+              431
+            ],
+            [
+              631,
+              524
+            ],
+            [
+              600,
+              524
+            ]
+          ],
+          "depthY": 525,
+          "color": "rgba(74, 96, 118, 0.72)",
+          "clipFromBackground": true
+        },
+        {
+          "id": "dock_rail_top",
+          "label": "Guardrail Top Rail",
+          "polygon": [
+            [
+              233,
+              436
+            ],
+            [
+              420,
+              434
+            ],
+            [
+              638,
+              431
+            ],
+            [
+              638,
+              447
+            ],
+            [
+              420,
+              451
+            ],
+            [
+              233,
+              452
+            ]
+          ],
+          "depthY": 525,
+          "color": "rgba(74, 96, 118, 0.72)",
+          "clipFromBackground": true
+        },
+        {
+          "id": "dock_rail_bottom",
+          "label": "Guardrail Bottom Rail",
+          "polygon": [
+            [
+              233,
+              477
+            ],
+            [
+              420,
+              474
+            ],
+            [
+              639,
+              471
+            ],
+            [
+              639,
+              488
+            ],
+            [
+              420,
+              492
+            ],
+            [
+              233,
+              495
+            ]
+          ],
+          "depthY": 525,
+          "color": "rgba(74, 96, 118, 0.72)",
+          "clipFromBackground": true
+        },
+        {
+          "id": "cargo_crate_fg",
+          "label": "Cargo Crate",
+          "polygon": [
+            [
+              335,
+              342
+            ],
+            [
+              444,
+              338
+            ],
+            [
+              491,
+              357
+            ],
+            [
+              489,
+              427
+            ],
+            [
+              356,
+              434
+            ],
+            [
+              335,
+              412
+            ]
+          ],
+          "depthY": 432,
+          "color": "#6b543e",
+          "clipFromBackground": true
+        }
+      ],
+      "props": [
+        {
+          "id": "cargo_crate",
+          "label": "Cargo Crate",
+          "zOrder": 105,
+          "polygon": [
+            [
+              335,
+              342
+            ],
+            [
+              444,
+              338
+            ],
+            [
+              491,
+              357
+            ],
+            [
+              489,
+              427
+            ],
+            [
+              356,
+              434
+            ],
+            [
+              335,
+              412
+            ]
+          ],
+          "walkTo": {
+            "x": 300,
+            "y": 430
+          },
+          "facing": "right",
+          "color": "#6b543e",
+          "bakedInBackground": true
+        },
+        {
+          "id": "oil_can",
+          "label": "Oil Can",
+          "zOrder": 180,
+          "polygon": [
+            [
+              395,
+              308
+            ],
+            [
+              418,
+              308
+            ],
+            [
+              432,
+              318
+            ],
+            [
+              430,
+              346
+            ],
+            [
+              388,
+              346
+            ],
+            [
+              388,
+              320
+            ]
+          ],
+          "walkTo": {
+            "x": 300,
+            "y": 430
+          },
+          "facing": "right",
+          "color": "#eab308",
+          "secondaryVerb": "pick",
+          "visibleConditions": {
+            "op": "flagEquals",
+            "flag": "oil_can_taken",
+            "value": false
+          }
+        },
+        {
+          "id": "red_box",
+          "label": "Red Box",
+          "zOrder": 15,
+          "polygon": [
+            [
+              548,
+              215
+            ],
+            [
+              598,
+              215
+            ],
+            [
+              608,
+              230
+            ],
+            [
+              604,
+              289
+            ],
+            [
+              540,
+              289
+            ],
+            [
+              538,
+              230
+            ]
+          ],
+          "walkTo": {
+            "x": 573,
+            "y": 392
+          },
+          "facing": "up",
+          "color": "#b91c1c",
+          "bakedInBackground": true
+        },
+        {
+          "id": "supply_locker",
+          "label": "Supply Locker",
+          "zOrder": 15,
+          "polygon": [
+            [
+              775,
+              255
+            ],
+            [
+              853,
+              256
+            ],
+            [
+              853,
+              278
+            ],
+            [
+              852,
+              407
+            ],
+            [
+              818,
+              415
+            ],
+            [
+              775,
+              400
+            ]
+          ],
+          "walkTo": {
+            "x": 715,
+            "y": 418
+          },
+          "facing": "right",
+          "color": "#4f6d7a",
+          "bakedInBackground": true,
+          "imageVariants": [
+            {
+              "conditions": {
+                "all": [
+                  {
+                    "op": "flagEquals",
+                    "flag": "generator_powered",
+                    "value": true
+                  },
+                  {
+                    "op": "flagEquals",
+                    "flag": "locker_open",
+                    "value": true
+                  }
+                ]
+              },
+              "image": "assets/props/supply_locker-open-powered.png"
+            },
+            {
+              "conditions": {
+                "op": "flagEquals",
+                "flag": "locker_open",
+                "value": true
+              },
+              "image": "assets/props/supply_locker-open.png"
+            }
+          ]
+        },
+        {
+          "id": "supply_locker_door",
+          "label": "Supply Locker",
+          "zOrder": 16,
+          "polygon": [
+            [
+              729,
+              259
+            ],
+            [
+              775,
+              259
+            ],
+            [
+              775,
+              410
+            ],
+            [
+              729,
+              410
+            ]
+          ],
+          "walkTo": {
+            "x": 715,
+            "y": 418
+          },
+          "facing": "right",
+          "color": "#4f6d7a",
+          "image": "assets/props/supply_locker_door-open.png",
+          "imageVariants": [
+            {
+              "conditions": {
+                "op": "flagEquals",
+                "flag": "generator_powered",
+                "value": true
+              },
+              "image": "assets/props/supply_locker_door-open-powered.png"
+            }
+          ],
+          "secondaryVerb": "use",
+          "visibleConditions": {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": true
+          }
+        },
+        {
+          "id": "fuse",
+          "label": "Spare Fuse",
+          "zOrder": 20,
+          "polygon": [
+            [
+              786,
+              324
+            ],
+            [
+              814,
+              324
+            ],
+            [
+              818,
+              330
+            ],
+            [
+              818,
+              346
+            ],
+            [
+              814,
+              352
+            ],
+            [
+              786,
+              352
+            ],
+            [
+              782,
+              346
+            ],
+            [
+              782,
+              330
+            ]
+          ],
+          "walkTo": {
+            "x": 715,
+            "y": 418
+          },
+          "facing": "right",
+          "color": "#58c4dd",
+          "secondaryVerb": "pick",
+          "visibleConditions": {
+            "all": [
+              {
+                "op": "flagEquals",
+                "flag": "locker_open",
+                "value": true
+              },
+              {
+                "op": "flagEquals",
+                "flag": "fuse_taken",
+                "value": false
+              }
+            ]
+          }
+        }
+      ],
+      "hotspots": [],
+      "exits": [
+        {
+          "id": "door_to_shed",
+          "label": "Generator Shed",
+          "zOrder": 10,
+          "polygon": [
+            [
+              70,
+              220
+            ],
+            [
+              105,
+              198
+            ],
+            [
+              140,
+              220
+            ],
+            [
+              140,
+              395
+            ],
+            [
+              70,
+              395
+            ]
+          ],
+          "walkTo": {
+            "x": 130,
+            "y": 420
+          },
+          "targetRoom": "shed",
+          "spawnPoint": {
+            "x": 800,
+            "y": 415
+          },
+          "facing": "left",
+          "color": "#4a6fa5",
+          "bakedInBackground": true
+        },
+        {
+          "id": "ferry",
+          "label": "Ferry",
+          "zOrder": 10,
+          "polygon": [
+            [
+              292,
+              206
+            ],
+            [
+              342,
+              198
+            ],
+            [
+              364,
+              232
+            ],
+            [
+              396,
+              265
+            ],
+            [
+              412,
+              308
+            ],
+            [
+              402,
+              332
+            ],
+            [
+              336,
+              342
+            ],
+            [
+              328,
+              384
+            ],
+            [
+              264,
+              384
+            ],
+            [
+              242,
+              330
+            ],
+            [
+              238,
+              295
+            ],
+            [
+              252,
+              254
+            ]
+          ],
+          "walkTo": {
+            "x": 300,
+            "y": 384
+          },
+          "targetRoom": "ferry",
+          "spawnPoint": {
+            "x": 160,
+            "y": 420
+          },
+          "facing": "right",
+          "color": "#4a6fa5",
+          "bakedInBackground": true,
+          "visibleConditions": {
+            "op": "flagEquals",
+            "flag": "generator_powered",
+            "value": true
+          }
+        }
+      ]
+    },
+    "ferry": {
+      "id": "ferry",
+      "title": "Harbor Ferry",
+      "width": 1920,
+      "ambient": "harbor_wind",
+      "grayboxColor": "#1b2838",
+      "depthScale": {
+        "minY": 310,
+        "maxY": 520,
+        "minScale": 0.72,
+        "maxScale": 1.06
+      },
+      "walkAreas": {
+        "includePolygons": [
+          [
+            [
+              50,
+              510
+            ],
+            [
+              85,
+              345
+            ],
+            [
+              1835,
+              345
+            ],
+            [
+              1870,
+              510
+            ]
+          ]
+        ],
+        "excludePolygons": [
+          [
+            [
+              920,
+              395
+            ],
+            [
+              1030,
+              395
+            ],
+            [
+              1045,
+              445
+            ],
+            [
+              905,
+              445
+            ]
+          ]
+        ]
+      },
+      "foregroundAreas": [
+        {
+          "id": "ferry_deck_post",
+          "label": "Foredeck Stanchion",
+          "polygon": [
+            [
+              1220,
+              415
+            ],
+            [
+              1265,
+              415
+            ],
+            [
+              1265,
+              540
+            ],
+            [
+              1220,
+              540
+            ]
+          ],
+          "depthY": 515,
+          "color": "rgba(74, 96, 118, 0.78)"
+        }
+      ],
+      "props": [
+        {
+          "id": "win_switch",
+          "label": "Departure Switch",
+          "zOrder": 20,
+          "polygon": [
+            [
+              1497,
+              178
+            ],
+            [
+              1572,
+              178
+            ],
+            [
+              1572,
+              283
+            ],
+            [
+              1497,
+              283
+            ]
+          ],
+          "walkTo": {
+            "x": 1680,
+            "y": 410
+          },
+          "facing": "up",
+          "color": "#22c55e",
+          "primaryVerb": "look",
+          "secondaryVerb": "use"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "portholes",
+          "label": "Cabin Portholes",
+          "zOrder": 5,
+          "polygon": [
+            [
+              460,
+              169
+            ],
+            [
+              680,
+              169
+            ],
+            [
+              680,
+              239
+            ],
+            [
+              460,
+              239
+            ]
+          ],
+          "walkTo": {
+            "x": 580,
+            "y": 375
+          },
+          "facing": "up",
+          "color": "rgba(125, 211, 252, 0.25)",
+          "primaryVerb": "look"
+        },
+        {
+          "id": "deck_capstan",
+          "label": "Mooring Capstan",
+          "zOrder": 15,
+          "polygon": [
+            [
+              925,
+              315
+            ],
+            [
+              1025,
+              315
+            ],
+            [
+              1035,
+              430
+            ],
+            [
+              915,
+              430
+            ]
+          ],
+          "walkTo": {
+            "x": 880,
+            "y": 420
+          },
+          "facing": "right",
+          "color": "rgba(148, 163, 184, 0.35)",
+          "primaryVerb": "look"
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit_ferry_gangplank",
+          "label": "Harbor Dock",
+          "zOrder": 10,
+          "polygon": [
+            [
+              48,
+              220
+            ],
+            [
+              135,
+              220
+            ],
+            [
+              135,
+              415
+            ],
+            [
+              48,
+              415
+            ]
+          ],
+          "walkTo": {
+            "x": 120,
+            "y": 405
+          },
+          "targetRoom": "dock",
+          "spawnPoint": {
+            "x": 300,
+            "y": 384
+          },
+          "facing": "down",
+          "color": "#4a6fa5"
+        }
+      ]
+    },
+    "studio": {
+      "id": "studio",
+      "title": "studio",
+      "grayboxColor": "#1f2937",
+      "depthScale": {
+        "minY": 401,
+        "maxY": 538,
+        "minScale": 1.1,
+        "maxScale": 1.5
+      },
+      "walkAreas": {
+        "includePolygons": [
+          [
+            [
+              41,
+              460
+            ],
+            [
+              134,
+              416
+            ],
+            [
+              258,
+              418
+            ],
+            [
+              287,
+              399
+            ],
+            [
+              398,
+              401
+            ],
+            [
+              415,
+              421
+            ],
+            [
+              753,
+              419
+            ],
+            [
+              823,
+              451
+            ],
+            [
+              821,
+              490
+            ],
+            [
+              873,
+              539
+            ],
+            [
+              640,
+              534
+            ],
+            [
+              298,
+              534
+            ],
+            [
+              185,
+              452
+            ]
+          ]
+        ],
+        "excludePolygons": []
+      },
+      "foregroundAreas": [
+        {
+          "id": "studio_fg_desk",
+          "label": "Desk",
+          "polygon": [
+            [
+              0,
+              393
+            ],
+            [
+              164,
+              386
+            ],
+            [
+              297,
+              480
+            ],
+            [
+              294,
+              495
+            ],
+            [
+              282,
+              503
+            ],
+            [
+              281,
+              535
+            ],
+            [
+              5,
+              531
+            ]
+          ],
+          "depthY": 540,
+          "color": "rgba(251, 146, 60, 0.55)",
+          "image": "assets/foreground/studio_desk.png",
+          "spriteBounds": {
+            "x": 0,
+            "y": 381,
+            "w": 298,
+            "h": 159
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "keyboard",
+          "label": "Keyboard",
+          "zOrder": 205,
+          "polygon": [
+            [
+              101,
+              412
+            ],
+            [
+              157,
+              395
+            ],
+            [
+              240,
+              456
+            ],
+            [
+              238,
+              476
+            ],
+            [
+              176,
+              488
+            ],
+            [
+              101,
+              421
+            ]
+          ],
+          "walkTo": {
+            "x": 337,
+            "y": 510
+          },
+          "facing": "up",
+          "color": "#facc15",
+          "secondaryVerb": "pick",
+          "visibleConditions": {
+            "op": "flagEquals",
+            "flag": "keyboard_taken",
+            "value": false
+          },
+          "image": "assets/props/keyboard.png",
+          "spriteBounds": {
+            "x": 99,
+            "y": 394,
+            "w": 142,
+            "h": 98
+          }
+        },
+        {
+          "id": "notebook",
+          "label": "Notebook",
+          "zOrder": 204,
+          "polygon": [
+            [
+              12,
+              403
+            ],
+            [
+              69,
+              398
+            ],
+            [
+              78,
+              411
+            ],
+            [
+              70,
+              419
+            ],
+            [
+              14,
+              422
+            ],
+            [
+              10,
+              408
+            ]
+          ],
+          "walkTo": {
+            "x": 337,
+            "y": 510
+          },
+          "facing": "up",
+          "color": "#eab308",
+          "image": "assets/props/notebook.png",
+          "spriteBounds": {
+            "x": 9,
+            "y": 397,
+            "w": 69,
+            "h": 26
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "desk",
+          "label": "Desk",
+          "zOrder": 15,
+          "polygon": [
+            [
+              0,
+              391
+            ],
+            [
+              168,
+              383
+            ],
+            [
+              296,
+              480
+            ],
+            [
+              296,
+              492
+            ],
+            [
+              279,
+              494
+            ],
+            [
+              279,
+              538
+            ],
+            [
+              257,
+              535
+            ],
+            [
+              247,
+              530
+            ],
+            [
+              194,
+              536
+            ],
+            [
+              1,
+              532
+            ]
+          ],
+          "walkTo": {
+            "x": 337,
+            "y": 510
+          },
+          "facing": "up",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "studio_window",
+          "label": "Window",
+          "zOrder": 15,
+          "polygon": [
+            [
+              746,
+              160
+            ],
+            [
+              745,
+              363
+            ],
+            [
+              759,
+              363
+            ],
+            [
+              766,
+              383
+            ],
+            [
+              823,
+              402
+            ],
+            [
+              826,
+              130
+            ],
+            [
+              826,
+              130
+            ],
+            [
+              826,
+              130
+            ],
+            [
+              826,
+              130
+            ]
+          ],
+          "walkTo": {
+            "x": 763,
+            "y": 433
+          },
+          "facing": "up",
+          "color": "#f59e0b"
+        },
+        {
+          "id": "studio_tv",
+          "label": "TV with soundbar",
+          "zOrder": 15,
+          "polygon": [
+            [
+              581,
+              271
+            ],
+            [
+              662,
+              271
+            ],
+            [
+              662,
+              333
+            ],
+            [
+              582,
+              333
+            ]
+          ],
+          "walkTo": {
+            "x": 723,
+            "y": 405
+          },
+          "facing": "up",
+          "color": "#f59e0b"
+        }
+      ],
+      "exits": [
+        {
+          "id": "door_to_shed",
+          "label": "Door to Shed",
+          "zOrder": 10,
+          "polygon": [
+            [
+              299,
+              194
+            ],
+            [
+              385,
+              195
+            ],
+            [
+              386,
+              399
+            ],
+            [
+              300,
+              395
+            ]
+          ],
+          "walkTo": {
+            "x": 341,
+            "y": 407
+          },
+          "targetRoom": "shed",
+          "spawnPoint": {
+            "x": 300,
+            "y": 445
+          },
+          "facing": "down",
+          "bakedInBackground": true,
+          "color": "#4ade80"
+        }
+      ],
+      "backgroundImage": "assets/rooms/studio_bg.jpg"
+    }
+  },
+  "dialogues": {
+    "sarah_dock_talk": {
+      "speaker": "sarah",
+      "startNode": "n1_greeting",
+      "nodes": {
+        "n1_greeting": {
+          "type": "npc_line",
+          "lineId": "sarah_n1_greeting",
+          "text": "Watch your step—the harbor lights have been out all evening.",
+          "nextNode": "hub_main"
+        },
+        "hub_main": {
+          "type": "player_choices",
+          "actor": "sam",
+          "choices": [
+            {
+              "id": "ask_locker",
+              "text": "Any idea where a spare fuse is?",
+              "conditions": {
+                "all": [
+                  {
+                    "op": "flagEquals",
+                    "flag": "locker_unlocked",
+                    "value": false
+                  },
+                  {
+                    "op": "flagEquals",
+                    "flag": "asked_sarah_about_fuse",
+                    "value": false
+                  }
+                ]
+              },
+              "actions": [
+                {
+                  "type": "setFlag",
+                  "flag": "asked_sarah_about_fuse",
+                  "value": true
+                }
+              ],
+              "nextNode": "n2_locker_hint"
+            },
+            {
+              "id": "report_power",
+              "text": "I got the generator running again!",
+              "conditions": {
+                "op": "flagEquals",
+                "flag": "generator_powered",
+                "value": true
+              },
+              "nextNode": "n3_power_ok"
+            },
+            {
+              "id": "ask_shift",
+              "text": "Who else works the harbor night shift?",
+              "nextNode": "n_shift"
+            },
+            {
+              "id": "ask_fog",
+              "text": "Does the fog always roll in this thick?",
+              "nextNode": "n_fog"
+            },
+            {
+              "id": "ask_ferry",
+              "text": "When is the last ferry supposed to dock?",
+              "nextNode": "n_ferry"
+            },
+            {
+              "id": "ask_shed",
+              "text": "Is that generator shed usually locked?",
+              "nextNode": "n_shed"
+            },
+            {
+              "id": "ask_generator",
+              "text": "What caused the generator to trip?",
+              "nextNode": "n_generator"
+            },
+            {
+              "id": "ask_crate",
+              "text": "What's inside that heavy wooden cargo crate?",
+              "nextNode": "n_crate"
+            },
+            {
+              "id": "ask_poster",
+              "text": "Have many people been riding the bay ferry lately?",
+              "nextNode": "n_poster"
+            },
+            {
+              "id": "ask_lighthouse",
+              "text": "Can the point lighthouse guide the boat instead?",
+              "nextNode": "n_lighthouse"
+            },
+            {
+              "id": "ask_tide",
+              "text": "Looks like the tide is dropping fast tonight.",
+              "nextNode": "n_tide"
+            },
+            {
+              "id": "ask_coffee",
+              "text": "How do you stay awake out here all night?",
+              "nextNode": "n_coffee"
+            },
+            {
+              "id": "say_bye",
+              "lineId": "sam_choice_say_bye",
+              "text": "I'll catch you later.",
+              "nextNode": null
+            }
+          ]
+        },
+        "n2_locker_hint": {
+          "type": "npc_line",
+          "lineId": "sarah_n2_locker_hint",
+          "text": "Check the supply locker over on the right. Its padlock key is inside that red box—you'll need the rusty key from the shed workbench.",
+          "nextNode": "hub_main"
+        },
+        "n3_power_ok": {
+          "type": "npc_line",
+          "lineId": "sarah_n3_power_ok",
+          "text": "Nice work, Sam! The dock floodlights just flickered back on.",
+          "nextNode": "hub_main"
+        },
+        "n_shift": {
+          "type": "npc_line",
+          "lineId": "sarah_n_shift",
+          "text": "Just me on deck tonight. Old Pete handles daytime cargo before heading home at dusk.",
+          "nextNode": "hub_main"
+        },
+        "n_fog": {
+          "type": "npc_line",
+          "lineId": "sarah_n_fog",
+          "text": "Only when an autumn cold front hits the warm bay water. Cuts visibility down to ten feet.",
+          "nextNode": "hub_main"
+        },
+        "n_ferry": {
+          "type": "npc_line",
+          "lineId": "sarah_n_ferry",
+          "text": "Midnight, if the beacon is lit. Captain Alvarez won't nose into an unlit slip.",
+          "nextNode": "hub_main"
+        },
+        "n_shed": {
+          "type": "npc_line",
+          "lineId": "sarah_n_shed",
+          "text": "We keep the door unlatched during maintenance—just watch your footing inside.",
+          "nextNode": "hub_main"
+        },
+        "n_generator": {
+          "type": "npc_line",
+          "lineId": "sarah_n_generator",
+          "text": "Salt moisture corroded the main fuse glass. A fresh 30-amp should bring her back.",
+          "nextNode": "hub_main"
+        },
+        "n_crate": {
+          "type": "npc_line",
+          "lineId": "sarah_n_crate",
+          "text": "Spare mooring rope and bilge parts waiting for morning inspection.",
+          "nextNode": "hub_main"
+        },
+        "n_poster": {
+          "type": "npc_line",
+          "lineId": "sarah_n_poster",
+          "text": "Fewer every week since they built the highway bypass. Mostly commuters and shift hands.",
+          "nextNode": "hub_main"
+        },
+        "n_lighthouse": {
+          "type": "npc_line",
+          "lineId": "sarah_n_lighthouse",
+          "text": "Too far out on the breakwater. She needs the dock floodlights to line up the piling.",
+          "nextNode": "hub_main"
+        },
+        "n_tide": {
+          "type": "npc_line",
+          "lineId": "sarah_n_tide",
+          "text": "Low tide by one AM. If the boat misses this crossing, we're stranded until dawn.",
+          "nextNode": "hub_main"
+        },
+        "n_coffee": {
+          "type": "npc_line",
+          "lineId": "sarah_n_coffee",
+          "text": "Two thermoses of terrible dockhouse coffee and plenty of sea breeze.",
+          "nextNode": "hub_main"
+        }
+      }
+    }
+  },
+  "cutscenes": {
+    "harbor_power_cut": {
+      "uiMode": "explore",
+      "skippable": true,
+      "steps": [
+        {
+          "type": "wait",
+          "durationMs": 1000
+        },
+        {
+          "type": "setUiMode",
+          "mode": "cutscene"
+        },
+        {
+          "type": "showRoom",
+          "room": "dock"
+        },
+        {
+          "type": "playSfx",
+          "sound": "power_surge"
+        },
+        {
+          "type": "say",
+          "actor": "sarah",
+          "lineId": "sarah_cutscene_light",
+          "text": "Let there be light!"
+        },
+        {
+          "type": "wait",
+          "durationMs": 1000
+        },
+        {
+          "type": "showRoom"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_cutscene_heard_something",
+          "text": "I think I heard something."
+        }
+      ],
+      "onExit": [
+        {
+          "type": "showRoom"
+        },
+        {
+          "type": "setUiMode",
+          "mode": "explore"
+        }
+      ]
+    }
+  },
+  "screens": {
+    "title": {
+      "id": "title",
+      "type": "interactive",
+      "backgroundColor": "#0b131e",
+      "title": "Harbor Mystery",
+      "subtitle": "Chapter 1: Low Tide",
+      "buttons": [
+        {
+          "id": "continue_game",
+          "label": "Continue",
+          "variant": "primary",
+          "visibleConditions": {
+            "op": "hasSave",
+            "slot": "autosave"
+          },
+          "actions": [
+            {
+              "type": "loadGame",
+              "slot": "autosave"
+            }
+          ]
+        },
+        {
+          "id": "start_game",
+          "label": "Start Game",
+          "variant": "primary",
+          "actions": [
+            {
+              "type": "startNewGame"
+            }
+          ]
+        },
+        {
+          "id": "load_game",
+          "label": "Load Game",
+          "variant": "secondary",
+          "visibleConditions": {
+            "op": "hasSave"
+          },
+          "actions": [
+            {
+              "type": "pushOverlay",
+              "screenId": "save_load"
+            }
+          ]
+        },
+        {
+          "id": "open_settings",
+          "label": "Settings",
+          "variant": "secondary",
+          "actions": [
+            {
+              "type": "pushOverlay",
+              "screenId": "settings"
+            }
+          ]
+        },
+        {
+          "id": "open_credits",
+          "label": "Credits",
+          "variant": "secondary",
+          "actions": [
+            {
+              "type": "setScreen",
+              "screenId": "credits",
+              "fadeMs": 300
+            }
+          ]
+        },
+        {
+          "id": "exit_game",
+          "label": "Exit",
+          "variant": "secondary",
+          "actions": [
+            {
+              "type": "openUrl",
+              "url": "https://example.com",
+              "target": "_self"
+            }
+          ]
+        }
+      ]
+    },
+    "pause": {
+      "id": "pause",
+      "type": "interactive",
+      "backgroundColor": "rgba(9, 13, 18, 0.84)",
+      "title": "Paused",
+      "allowEscClose": true,
+      "buttons": [
+        {
+          "id": "continue",
+          "label": "Continue",
+          "variant": "primary",
+          "actions": [
+            {
+              "type": "popOverlay"
+            }
+          ]
+        },
+        {
+          "id": "pause_save_load",
+          "label": "Save / Load",
+          "variant": "secondary",
+          "actions": [
+            {
+              "type": "pushOverlay",
+              "screenId": "save_load"
+            }
+          ]
+        },
+        {
+          "id": "pause_settings",
+          "label": "Settings",
+          "variant": "secondary",
+          "actions": [
+            {
+              "type": "pushOverlay",
+              "screenId": "settings"
+            }
+          ]
+        },
+        {
+          "id": "exit_to_title",
+          "label": "Exit",
+          "variant": "secondary",
+          "actions": [
+            {
+              "type": "setScreen",
+              "screenId": "title",
+              "fadeMs": 250
+            }
+          ]
+        }
+      ]
+    },
+    "settings": {
+      "id": "settings",
+      "type": "interactive",
+      "backgroundColor": "rgba(9, 13, 18, 0.92)",
+      "title": "Settings",
+      "subtitle": "Audio & Dialogue Speed",
+      "allowEscClose": true,
+      "widgets": [
+        {
+          "type": "slider",
+          "id": "master_volume",
+          "label": "Master Volume",
+          "setting": "masterVolume",
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "type": "slider",
+          "id": "music_volume",
+          "label": "Music Volume",
+          "setting": "musicVolume",
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "type": "slider",
+          "id": "ambient_volume",
+          "label": "Ambient Volume",
+          "setting": "ambientVolume",
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "type": "slider",
+          "id": "sfx_volume",
+          "label": "SFX Volume",
+          "setting": "sfxVolume",
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "type": "slider",
+          "id": "voice_volume",
+          "label": "Voice Volume",
+          "setting": "voiceVolume",
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "type": "slider",
+          "id": "text_speed",
+          "label": "Text Speed",
+          "setting": "textSpeed",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.1
+        },
+        {
+          "type": "toggle",
+          "id": "mute_audio",
+          "label": "Mute All Audio",
+          "setting": "muted"
+        }
+      ],
+      "buttons": [
+        {
+          "id": "settings_back",
+          "label": "Back",
+          "variant": "primary",
+          "actions": [
+            {
+              "type": "popOverlay"
+            }
+          ]
+        }
+      ]
+    },
+    "save_load": {
+      "id": "save_load",
+      "type": "interactive",
+      "backgroundColor": "rgba(9, 13, 18, 0.92)",
+      "title": "Save / Load",
+      "subtitle": "Manage local save slots",
+      "allowEscClose": true,
+      "widgets": [
+        {
+          "type": "save_slot_list",
+          "id": "save_slots",
+          "mode": "save_or_load",
+          "slots": 6,
+          "includeAutosave": true,
+          "onAfterSave": [
+            {
+              "type": "popOverlay"
+            }
+          ],
+          "onAfterLoad": [
+            {
+              "type": "enterGameplay"
+            }
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "id": "save_load_back",
+          "label": "Back",
+          "variant": "secondary",
+          "actions": [
+            {
+              "type": "popOverlay"
+            }
+          ]
+        }
+      ]
+    },
+    "credits": {
+      "id": "credits",
+      "type": "card",
+      "layout": "scroll",
+      "scrollSpeedPxPerSec": 65,
+      "backgroundColor": "#090f17",
+      "skippable": true,
+      "advanceOnClick": false,
+      "cues": [
+        {
+          "title": "Harbor Mystery",
+          "text": "Chapter 1: Low Tide — A SCUMM-Maker MVP Adventure",
+          "holdMs": 2000
+        },
+        {
+          "title": "Engine & Tools",
+          "text": "Data-Driven Point-and-Click Runtime, Audio Mixer & Screen System",
+          "holdMs": 2000
+        },
+        {
+          "title": "Thank You for Playing",
+          "text": "Press Esc or click to return to the Title screen",
+          "holdMs": 2000
+        }
+      ],
+      "onFinish": [
+        {
+          "type": "setScreen",
+          "screenId": "title",
+          "fadeMs": 300
+        }
+      ],
+      "onSkip": [
+        {
+          "type": "setScreen",
+          "screenId": "title",
+          "fadeMs": 200
+        }
+      ]
+    },
+    "ch1_intro_card": {
+      "id": "ch1_intro_card",
+      "type": "card",
+      "backgroundColor": "#0d131a",
+      "skippable": true,
+      "advanceOnClick": true,
+      "cues": [
+        {
+          "title": "Chapter 1: Low Tide",
+          "text": "Chapter 1 — Low Tide",
+          "fadeInMs": 250,
+          "holdMs": 1800,
+          "fadeOutMs": 250
+        },
+        {
+          "title": "Chapter 1: Low Tide",
+          "text": "The harbor generator went dark twenty minutes ago...",
+          "fadeInMs": 250,
+          "holdMs": 2300,
+          "fadeOutMs": 250
+        }
+      ],
+      "onFinish": [
+        {
+          "type": "enterGameplay"
+        },
+        {
+          "type": "goToRoom",
+          "room": "studio",
+          "spawnPoint": {
+            "x": 470,
+            "y": 470
+          },
+          "facing": "left"
+        }
+      ]
+    },
+    "ch1_outro_card": {
+      "id": "ch1_outro_card",
+      "type": "card",
+      "backgroundColor": "#0b1926",
+      "skippable": true,
+      "advanceOnClick": true,
+      "cues": [
+        {
+          "title": "Chapter 1 Complete",
+          "text": "The harbor floodlights blaze back to life across the bay.",
+          "fadeInMs": 250,
+          "holdMs": 2300,
+          "fadeOutMs": 250
+        },
+        {
+          "title": "Chapter 1 Complete",
+          "text": "You completed Chapter 1!",
+          "fadeInMs": 250,
+          "holdMs": 2800,
+          "fadeOutMs": 250
+        }
+      ],
+      "onFinish": [
+        {
+          "type": "setScreen",
+          "screenId": "credits",
+          "fadeMs": 300
+        }
+      ]
+    }
+  },
+  "sounds": {
+    "harbor_wind": {
+      "synth": "surf_noise",
+      "loop": true,
+      "volume": 0.45
+    },
+    "generator_hum": {
+      "synth": "hum_low",
+      "loop": true,
+      "volume": 0.4
+    },
+    "pickup_chime": {
+      "synth": "chime_up",
+      "volume": 0.65
+    },
+    "lock_open": {
+      "synth": "unlock",
+      "volume": 0.7
+    },
+    "door_creak": {
+      "synth": "creak",
+      "volume": 0.55
+    },
+    "power_surge": {
+      "synth": "power_up",
+      "volume": 0.75
+    },
+    "near_miss": {
+      "synth": "buzz_error",
+      "volume": 0.45
+    },
+    "sam_fallback_pick": {
+      "file": "assets/audio/voice/sam_fallback_pick.m4a"
+    },
+    "sam_fallback_use": {
+      "file": "assets/audio/voice/sam_fallback_use.m4a"
+    },
+    "sam_fallback_combo": {
+      "file": "assets/audio/voice/sam_fallback_combo.m4a"
+    },
+    "sam_fallback_look": {
+      "file": "assets/audio/voice/sam_fallback_look.m4a"
+    },
+    "sam_fallback_talk": {
+      "file": "assets/audio/voice/sam_fallback_talk.m4a"
+    },
+    "sam_fallback_default": {
+      "file": "assets/audio/voice/sam_fallback_default.m4a"
+    },
+    "sam_fallback_open": {
+      "file": "assets/audio/voice/sam_fallback_open.m4a"
+    }
+  },
+  "interactionRules": [
+    {
+      "id": "look_workbench_with_key",
+      "verb": "look",
+      "targetId": "workbench",
+      "priority": 5,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "key_taken",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A battered wooden workbench covered in oil stains. Something brass is glinting near the tools."
+        }
+      ]
+    },
+    {
+      "id": "look_workbench",
+      "verb": "look",
+      "targetId": "workbench",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A battered wooden workbench covered in oil stains."
+        }
+      ]
+    },
+    {
+      "id": "look_rusty_key",
+      "verb": "look",
+      "targetId": "rusty_key",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Looks like a heavy brass locker key."
+        }
+      ]
+    },
+    {
+      "id": "pick_rusty_key",
+      "verb": "pick",
+      "targetId": "rusty_key",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "key_taken",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "key_taken",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "actor": "sam",
+          "item": "rusty_key"
+        },
+        {
+          "type": "playSfx",
+          "sound": "pickup_chime"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_pick_rusty_key",
+          "text": "Got the rusty key."
+        }
+      ]
+    },
+    {
+      "id": "look_fuse_box_unpowered",
+      "verb": "look",
+      "targetId": "fuse_box",
+      "priority": 20,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "generator_powered",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "The main fuse socket is empty. No power."
+        }
+      ]
+    },
+    {
+      "id": "look_fuse_box_powered",
+      "verb": "look",
+      "targetId": "fuse_box",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "generator_powered",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_fuse_box_powered",
+          "text": "Humming nicely! The harbor lights are back online."
+        }
+      ]
+    },
+    {
+      "id": "use_fuse_on_box",
+      "verb": "use",
+      "itemId": "fuse",
+      "targetId": "fuse_box",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "op": "hasItem",
+            "actor": "sam",
+            "item": "fuse"
+          },
+          {
+            "op": "flagEquals",
+            "flag": "generator_powered",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "removeItem",
+          "actor": "sam",
+          "item": "fuse"
+        },
+        {
+          "type": "setFlag",
+          "flag": "generator_powered",
+          "value": true
+        },
+        {
+          "type": "playCutscene",
+          "cutsceneId": "harbor_power_cut"
+        }
+      ]
+    },
+    {
+      "id": "look_flashlight",
+      "verb": "look",
+      "targetId": "flashlight",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A heavy-duty harbor flashlight sitting on the shed floor."
+        }
+      ]
+    },
+    {
+      "id": "pick_flashlight",
+      "verb": "pick",
+      "targetId": "flashlight",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "flashlight_taken",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "flashlight_taken",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "actor": "sam",
+          "item": "flashlight"
+        },
+        {
+          "type": "playSfx",
+          "sound": "pickup_chime"
+        }
+      ]
+    },
+    {
+      "id": "look_door_to_dock",
+      "verb": "look",
+      "targetId": "door_to_dock",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Leads out to the Harbor Dock."
+        }
+      ]
+    },
+    {
+      "id": "look_harbor_poster",
+      "verb": "look",
+      "targetId": "harbor_poster",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Notice: Keep a spare 30A fuse locked in the harbor supply locker."
+        }
+      ]
+    },
+    {
+      "id": "use_fuse_box_unpowered",
+      "verb": "use",
+      "targetId": "fuse_box",
+      "priority": 20,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "generator_powered",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playSfx",
+          "sound": "near_miss"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "The socket is empty—it needs a spare 30A fuse."
+        }
+      ]
+    },
+    {
+      "id": "use_fuse_box_powered",
+      "verb": "use",
+      "targetId": "fuse_box",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "generator_powered",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_fuse_box_powered",
+          "text": "The generator is already humming smoothly."
+        }
+      ]
+    },
+    {
+      "id": "use_flashlight_on_fuse_box",
+      "verb": "use",
+      "itemId": "flashlight",
+      "targetId": "fuse_box",
+      "priority": 10,
+      "conditions": {
+        "op": "hasItem",
+        "actor": "sam",
+        "item": "flashlight"
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "playSfx",
+          "sound": "near_miss"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Shining a beam over the fuse panel won't bridge an empty 30A socket."
+        }
+      ]
+    },
+    {
+      "id": "use_oil_on_fuse_box",
+      "verb": "use",
+      "itemId": "oil_can",
+      "targetId": "fuse_box",
+      "priority": 10,
+      "conditions": {
+        "op": "hasItem",
+        "actor": "sam",
+        "item": "oil_can"
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "playSfx",
+          "sound": "near_miss"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Definitely don't pour oil inside an electrical fuse panel."
+        }
+      ]
+    },
+    {
+      "id": "look_crate",
+      "verb": "look",
+      "targetId": "cargo_crate",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A heavy shipping crate blocking the middle of the dock."
+        }
+      ]
+    },
+    {
+      "id": "look_oil_can",
+      "verb": "look",
+      "targetId": "oil_can",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A dented tin oil can sitting on the crate."
+        }
+      ]
+    },
+    {
+      "id": "pick_oil_can",
+      "verb": "pick",
+      "targetId": "oil_can",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "oil_can_taken",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "oil_can_taken",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "actor": "sam",
+          "item": "oil_can"
+        },
+        {
+          "type": "playSfx",
+          "sound": "pickup_chime"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Got the oil can. Might come in handy."
+        }
+      ]
+    },
+    {
+      "id": "use_oil_on_locker",
+      "verb": "use",
+      "itemId": "oil_can",
+      "targetId": "supply_locker",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "locker_unlocked",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "playSfx",
+          "sound": "near_miss"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "The hinges stopped squeaking, but the padlock still needs a key."
+        }
+      ]
+    },
+    {
+      "id": "look_locker_closed",
+      "verb": "look",
+      "targetId": "supply_locker",
+      "priority": 20,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_unlocked",
+            "value": false
+          },
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A rusted metal supply locker with a heavy padlock."
+        }
+      ]
+    },
+    {
+      "id": "look_locker_unlocked_closed",
+      "verb": "look",
+      "targetId": "supply_locker",
+      "priority": 15,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_unlocked",
+            "value": true
+          },
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_locker_unlocked_closed",
+          "text": "The supply locker is unlocked, with its door closed."
+        }
+      ]
+    },
+    {
+      "id": "look_locker_open",
+      "verb": "look",
+      "targetId": "supply_locker",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": true
+          },
+          {
+            "op": "flagEquals",
+            "flag": "fuse_taken",
+            "value": true
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_locker_open",
+          "text": "The locker is open and empty now."
+        }
+      ]
+    },
+    {
+      "id": "look_locker_open_with_fuse",
+      "verb": "look",
+      "targetId": "supply_locker",
+      "priority": 5,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": true
+          },
+          {
+            "op": "flagEquals",
+            "flag": "fuse_taken",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_locker_open_with_fuse",
+          "text": "The locker is open—there's a spare fuse inside."
+        }
+      ]
+    },
+    {
+      "id": "look_locker_door_open",
+      "verb": "look",
+      "targetId": "supply_locker_door",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": true
+          },
+          {
+            "op": "flagEquals",
+            "flag": "fuse_taken",
+            "value": true
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_locker_open",
+          "text": "The locker is open and empty now."
+        }
+      ]
+    },
+    {
+      "id": "look_locker_door_open_with_fuse",
+      "verb": "look",
+      "targetId": "supply_locker_door",
+      "priority": 5,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": true
+          },
+          {
+            "op": "flagEquals",
+            "flag": "fuse_taken",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_locker_open_with_fuse",
+          "text": "The locker is open—there's a spare fuse inside."
+        }
+      ]
+    },
+    {
+      "id": "use_locker_locked",
+      "verb": "use",
+      "targetId": "supply_locker",
+      "priority": 20,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_unlocked",
+            "value": false
+          },
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playSfx",
+          "sound": "near_miss"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_locker_locked",
+          "text": "It's locked tight. I need a padlock key."
+        }
+      ]
+    },
+    {
+      "id": "use_locker_closed_unlocked",
+      "verb": "use",
+      "targetId": "supply_locker",
+      "priority": 15,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_unlocked",
+            "value": true
+          },
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "locker_open",
+          "value": true
+        },
+        {
+          "type": "playSfx",
+          "sound": "door_creak"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_locker_closed_unlocked",
+          "text": "Opened the supply locker."
+        }
+      ]
+    },
+    {
+      "id": "use_rusty_key_on_locker",
+      "verb": "use",
+      "itemId": "rusty_key",
+      "targetId": "supply_locker",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "op": "hasItem",
+            "actor": "sam",
+            "item": "rusty_key"
+          },
+          {
+            "op": "flagEquals",
+            "flag": "locker_unlocked",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "playSfx",
+          "sound": "near_miss"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Wrong key—the rusty key doesn't fit this padlock."
+        }
+      ]
+    },
+    {
+      "id": "use_padlock_key_on_locker",
+      "verb": "use",
+      "itemId": "padlock_key",
+      "targetId": "supply_locker",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "op": "hasItem",
+            "actor": "sam",
+            "item": "padlock_key"
+          },
+          {
+            "op": "flagEquals",
+            "flag": "locker_unlocked",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "removeItem",
+          "actor": "sam",
+          "item": "padlock_key"
+        },
+        {
+          "type": "setFlag",
+          "flag": "locker_unlocked",
+          "value": true
+        },
+        {
+          "type": "setFlag",
+          "flag": "locker_open",
+          "value": true
+        },
+        {
+          "type": "playSfx",
+          "sound": "lock_open"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_padlock_key_on_locker",
+          "text": "Unlocked! There's a spare 30A fuse sitting inside."
+        }
+      ]
+    },
+    {
+      "id": "look_fuse",
+      "verb": "look",
+      "targetId": "fuse",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A heavy-duty 30A glass fuse sitting inside the locker."
+        }
+      ]
+    },
+    {
+      "id": "pick_fuse",
+      "verb": "pick",
+      "targetId": "fuse",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "op": "flagEquals",
+            "flag": "locker_open",
+            "value": true
+          },
+          {
+            "op": "flagEquals",
+            "flag": "fuse_taken",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "fuse_taken",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "actor": "sam",
+          "item": "fuse"
+        },
+        {
+          "type": "playSfx",
+          "sound": "pickup_chime"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_pick_fuse",
+          "text": "Got the spare fuse."
+        }
+      ]
+    },
+    {
+      "id": "look_red_box_locked",
+      "verb": "look",
+      "targetId": "red_box",
+      "priority": 20,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "red_box_open",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A locked red key box with an old rusty keyhole."
+        }
+      ]
+    },
+    {
+      "id": "look_red_box_open",
+      "verb": "look",
+      "targetId": "red_box",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "red_box_open",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "The red key box is unlocked and open."
+        }
+      ]
+    },
+    {
+      "id": "use_red_box_locked",
+      "verb": "use",
+      "targetId": "red_box",
+      "priority": 20,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "red_box_open",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playSfx",
+          "sound": "near_miss"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "It's locked. I should try using a key on it."
+        }
+      ]
+    },
+    {
+      "id": "use_rusty_key_on_red_box",
+      "verb": "use",
+      "itemId": "rusty_key",
+      "targetId": "red_box",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "op": "hasItem",
+            "actor": "sam",
+            "item": "rusty_key"
+          },
+          {
+            "op": "flagEquals",
+            "flag": "red_box_open",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "red_box_open",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "actor": "sam",
+          "item": "padlock_key"
+        },
+        {
+          "type": "playSfx",
+          "sound": "lock_open"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_rusty_key_on_red_box",
+          "text": "Click! The red box releases a padlock key—got it!"
+        }
+      ]
+    },
+    {
+      "id": "use_rusty_key_on_red_box_open",
+      "verb": "use",
+      "itemId": "rusty_key",
+      "targetId": "red_box",
+      "priority": 20,
+      "conditions": {
+        "all": [
+          {
+            "op": "hasItem",
+            "actor": "sam",
+            "item": "rusty_key"
+          },
+          {
+            "op": "flagEquals",
+            "flag": "red_box_open",
+            "value": true
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_rusty_key_on_red_box_open",
+          "text": "The red box is already open."
+        }
+      ]
+    },
+    {
+      "id": "use_red_box_open",
+      "verb": "use",
+      "targetId": "red_box",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "red_box_open",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_red_box_open",
+          "text": "I already got the padlock key from it."
+        }
+      ]
+    },
+    {
+      "id": "look_sarah",
+      "verb": "look",
+      "targetId": "sarah",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Sarah, the night harbor watch."
+        }
+      ]
+    },
+    {
+      "id": "talk_sarah",
+      "verb": "talk",
+      "targetId": "sarah",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "face",
+          "actor": "sam",
+          "target": "sarah"
+        },
+        {
+          "type": "face",
+          "actor": "sarah",
+          "target": "sam"
+        },
+        {
+          "type": "startDialogue",
+          "dialogueId": "sarah_dock_talk"
+        }
+      ]
+    },
+    {
+      "id": "look_door_to_shed",
+      "verb": "look",
+      "targetId": "door_to_shed",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Leads back inside the Generator Shed."
+        }
+      ]
+    },
+    {
+      "id": "look_ferry",
+      "verb": "look",
+      "targetId": "ferry",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "The harbor ferry is powered up and ready to board."
+        }
+      ]
+    },
+    {
+      "id": "exit_ferry",
+      "verb": "walk",
+      "targetId": "ferry",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "goToRoom",
+          "room": "ferry",
+          "spawnPoint": {
+            "x": 160,
+            "y": 420
+          },
+          "facing": "right"
+        }
+      ]
+    },
+    {
+      "id": "use_ferry",
+      "verb": "use",
+      "targetId": "ferry",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "goToRoom",
+          "room": "ferry",
+          "spawnPoint": {
+            "x": 160,
+            "y": 420
+          },
+          "facing": "right"
+        }
+      ]
+    },
+    {
+      "id": "use_locker_open",
+      "verb": "use",
+      "targetId": "supply_locker",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "locker_open",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "locker_open",
+          "value": false
+        },
+        {
+          "type": "playSfx",
+          "sound": "door_creak"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_locker_open",
+          "text": "Closed the supply locker."
+        }
+      ]
+    },
+    {
+      "id": "use_locker_door_open",
+      "verb": "use",
+      "targetId": "supply_locker_door",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "locker_open",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "locker_open",
+          "value": false
+        },
+        {
+          "type": "playSfx",
+          "sound": "door_creak"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_use_locker_open",
+          "text": "Closed the supply locker."
+        }
+      ]
+    },
+    {
+      "id": "use_flashlight_on_locker",
+      "verb": "use",
+      "itemId": "flashlight",
+      "targetId": "supply_locker",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "op": "hasItem",
+            "actor": "sam",
+            "item": "flashlight"
+          },
+          {
+            "op": "flagEquals",
+            "flag": "locker_unlocked",
+            "value": false
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "The beam confirms it—this heavy steel padlock needs its own key."
+        }
+      ]
+    },
+    {
+      "id": "use_flashlight_on_sarah",
+      "verb": "use",
+      "itemId": "flashlight",
+      "targetId": "sarah",
+      "priority": 10,
+      "conditions": {
+        "op": "hasItem",
+        "actor": "sam",
+        "item": "flashlight"
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "face",
+          "actor": "sam",
+          "target": "sarah"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Better not shine a beam in Sarah's eyes—she needs her night vision for the ferry."
+        }
+      ]
+    },
+    {
+      "id": "use_oil_on_red_box",
+      "verb": "use",
+      "itemId": "oil_can",
+      "targetId": "red_box",
+      "priority": 10,
+      "conditions": {
+        "op": "hasItem",
+        "actor": "sam",
+        "item": "oil_can"
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "playSfx",
+          "sound": "near_miss"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Oil might loosen the hinges, but the keyhole still needs a key."
+        }
+      ]
+    },
+    {
+      "id": "look_ferry_gangplank",
+      "verb": "look",
+      "targetId": "exit_ferry_gangplank",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "The boarding gangplank leads right back onto the Harbor Dock."
+        }
+      ]
+    },
+    {
+      "id": "walk_ferry_gangplank",
+      "verb": "walk",
+      "targetId": "exit_ferry_gangplank",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playSfx",
+          "sound": "door_creak"
+        },
+        {
+          "type": "goToRoom",
+          "room": "dock",
+          "spawnPoint": {
+            "x": 300,
+            "y": 384
+          },
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "use_ferry_gangplank",
+      "verb": "use",
+      "targetId": "exit_ferry_gangplank",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playSfx",
+          "sound": "door_creak"
+        },
+        {
+          "type": "goToRoom",
+          "room": "dock",
+          "spawnPoint": {
+            "x": 300,
+            "y": 384
+          },
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "look_portholes",
+      "verb": "look",
+      "targetId": "portholes",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Warm cabin lights glow behind salt-sprayed brass portholes."
+        }
+      ]
+    },
+    {
+      "id": "look_deck_capstan",
+      "verb": "look",
+      "targetId": "deck_capstan",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "Heavy iron mooring capstan bolted straight through the midship timbers."
+        }
+      ]
+    },
+    {
+      "id": "look_win_switch",
+      "verb": "look",
+      "targetId": "win_switch",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "The bridge departure switch. Flipping it signals the crew to cast off."
+        }
+      ]
+    },
+    {
+      "id": "use_win_switch",
+      "verb": "use",
+      "targetId": "win_switch",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playSfx",
+          "sound": "power_surge"
+        },
+        {
+          "type": "setScreen",
+          "screenId": "ch1_outro_card"
+        }
+      ]
+    },
+    {
+      "id": "walk_win_switch",
+      "verb": "walk",
+      "targetId": "win_switch",
+      "priority": 20,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        }
+      ]
+    },
+    {
+      "id": "look_keyboard",
+      "verb": "look",
+      "targetId": "keyboard",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_keyboard",
+          "text": "A wireless mechanical keyboard sitting on the studio desk."
+        }
+      ]
+    },
+    {
+      "id": "pick_keyboard",
+      "verb": "pick",
+      "targetId": "keyboard",
+      "priority": 10,
+      "conditions": {
+        "op": "flagEquals",
+        "flag": "keyboard_taken",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "playAnim",
+          "actor": "sam",
+          "anim": "use"
+        },
+        {
+          "type": "setFlag",
+          "flag": "keyboard_taken",
+          "value": true
+        },
+        {
+          "type": "giveItem",
+          "actor": "sam",
+          "item": "keyboard"
+        },
+        {
+          "type": "playSfx",
+          "sound": "pickup_chime"
+        }
+      ]
+    },
+    {
+      "id": "look_desk",
+      "verb": "look",
+      "targetId": "desk",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_desk",
+          "text": "A sturdy walnut studio desk."
+        }
+      ]
+    },
+    {
+      "id": "look_notebook",
+      "verb": "look",
+      "targetId": "notebook",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_notebook",
+          "text": "A tan spiral-bound notebook sitting near the corner of the desk."
+        }
+      ]
+    },
+    {
+      "id": "pick_notebook",
+      "verb": "pick",
+      "targetId": "notebook",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_pick_notebook",
+          "text": "Better leave those notes on the desk—I don't need them right now."
+        }
+      ]
+    },
+    {
+      "id": "look_studio_tv",
+      "verb": "look",
+      "targetId": "studio_tv",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_studio_tv",
+          "text": "A flat-screen TV and soundbar resting on a wooden console."
+        }
+      ]
+    },
+    {
+      "id": "look_studio_window",
+      "verb": "look",
+      "targetId": "studio_window",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "text": "A tall window with a white roller blind lowered most of the way."
+        }
+      ]
+    },
+    {
+      "id": "look_studio_door_to_shed",
+      "verb": "look",
+      "targetId": "door_to_shed",
+      "priority": 20,
+      "conditions": {
+        "op": "inRoom",
+        "room": "studio"
+      },
+      "actions": [
+        {
+          "type": "walkToTarget",
+          "actor": "sam"
+        },
+        {
+          "type": "say",
+          "actor": "sam",
+          "lineId": "sam_look_studio_door_to_shed",
+          "text": "An open doorway leading back toward the generator shed."
+        }
+      ]
+    }
+  ]
+}
