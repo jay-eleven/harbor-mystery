@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "0.2.0",
+  "version": "0.1.0",
+  "style": {
+    "artDirection": "2D point-and-click adventure background in the style of Thimbleweed Park, clean pixel-inspired retro painted art with crisp silhouettes and readable geometric shapes",
+    "camera": "16:9 side-view adventure room, eye-level camera with slight downward tilt matching reference horizon and floor perspective lines",
+    "lighting": "Night harbor mood with deep cool navy and slate ambient shadows, subtle moonlight rim highlights, and grounded contact shadows anchored to the floor",
+    "paletteNotes": "Keep background walls slightly muted cool slate/timber tones so interactive props and foreground characters remain immediately readable",
+    "aspectRatio": "16:9",
+    "targetSize": {
+      "width": 960,
+      "height": 540
+    },
+    "negativeRules": [
+      "no characters or people",
+      "no text labels, letters, numbers, watermarks, or HUD chrome",
+      "do not draw loose pickup items (keys, oil cans, flashlights, spare fuses)"
+    ],
+    "referenceImages": []
+  },
+  "rooms": {
+    "shed": {
+      "description": "Inside a small coastal wooden generator shed with weathered timber plank walls, damp concrete floor, overhead rafters, and coiled cables in corners",
+      "styleOverrides": {
+        "lighting": "Dim interior lit by faint cool moonlight seeping around the right doorway and a low-watt warm amber worklamp overhead, soft floor contact shadows",
+        "paletteNotes": "Warm weathered brown timber against cool dark concrete slate; keep bench surface uncluttered"
+      },
+      "variants": {
+        "default": {
+          "description": "Generator silent and unpowered; fuse panel socket empty and indicator lamp dark"
+        },
+        "powered": {
+          "description": "Generator active; warm green/amber indicator glow on the fuse box casting soft spill on the left wall",
+          "styleOverrides": {
+            "lighting": "Warm interior worklamp plus active generator panel glow illuminating the left wall and damp concrete floor"
+          }
+        }
+      },
+      "elements": {
+        "workbench": {
+          "description": "Sturdy oil-stained wooden carpenter workbench along the center wall with angled bevel edges and completely bare flat tabletop",
+          "material": "weathered scarred oak timber with dark oil stains"
+        },
+        "workbench_top": {
+          "description": "Top horizontal surface edge of the workbench matching the backdrop for actor walk-behind occlusion",
+          "material": "weathered oak timber",
+          "excludeFromRoomBackdrop": true
+        },
+        "rusty_key": {
+          "description": "Tarnished salt-crusted brass locker key resting flat on workbench",
+          "excludeFromRoomBackdrop": true
+        },
+        "fuse_box": {
+          "description": "Wall-mounted industrial gray steel electrical breaker cabinet on the back-left wall with open hinged lid showing an empty fuse socket",
+          "material": "painted galvanized steel with worn edges"
+        },
+        "flashlight": {
+          "description": "Heavy yellow-amber industrial harbor lantern resting on the floor near the left wall",
+          "excludeFromRoomBackdrop": true
+        },
+        "harbor_poster": {
+          "description": "Slightly tilted safety notice poster pinned to the back-right wall with blurred unreadable schematic graphic (no legible text)",
+          "material": "yellowed laminated paper curling at corners",
+          "styleOverrides": {
+            "appendNegativeRules": [
+              "no readable words on the wall notice"
+            ]
+          }
+        },
+        "door_to_dock": {
+          "description": "Arched heavy steel exterior harbor door on the right wall with porthole window showing dark night mist outside",
+          "material": "riveted dark blue-gray painted steel"
+        }
+      }
+    },
+    "dock": {
+      "description": "Outdoor wooden harbor pier at night above dark rippling bay water, heavy timber pilings, damp weathered planks stretching across the foreground",
+      "styleOverrides": {
+        "lighting": "Cool coastal moonlight filtering through sea fog, crisp specular highlights on damp pier boards, dark bay background"
+      },
+      "variants": {
+        "default": {
+          "description": "Harbor floodlights off; pier lit only by pale moonlight and open dark water beside the empty ferry slip"
+        },
+        "powered": {
+          "description": "Harbor floodlights blazing overhead illuminating the pier, with a lit small passenger ferry docked cleanly at the back-left boarding gate",
+          "styleOverrides": {
+            "lighting": "Bright warm sodium harbor floodlights casting wide warm pools across damp dock planks, cutting through cool night mist"
+          }
+        }
+      },
+      "elements": {
+        "dock_rail_post_left": {
+          "description": "Foreground weathered wooden pier safety railing with tall corner mooring bollard on the left and open horizontal gaps between vertical posts",
+          "material": "salt-bleached timber and weathered iron bolts"
+        },
+        "cargo_crate": {
+          "description": "Heavy slatted wooden harbor shipping crate angled slightly in center-left of the pier deck with flat clear top",
+          "material": "rough stenciled pine planks with dark metal corner brackets"
+        },
+        "oil_can": {
+          "description": "Dented yellow-gold tin oil can with long tapered spout",
+          "excludeFromRoomBackdrop": true
+        },
+        "red_box": {
+          "description": "Compact wall/post-mounted crimson steel emergency key lockbox with small brass keyhole",
+          "material": "chipped red enamel over steel"
+        },
+        "supply_locker": {
+          "description": "Tall slate-blue industrial metal supply locker standing against the right pier bulkhead with hinged door and padlock hasp",
+          "material": "scratched blue-gray painted sheet steel"
+        },
+        "fuse": {
+          "description": "Small cylindrical 30A glass cartridge fuse with metal end caps inside locker",
+          "excludeFromRoomBackdrop": true
+        },
+        "door_to_shed": {
+          "description": "Arched exterior doorway on the far left of the pier returning inside the coastal generator shed",
+          "material": "weathered steel bulkhead door"
+        },
+        "ferry": {
+          "description": "Small coastal passenger ferry stern ramp and lit cabin at the back-left pier boarding arch",
+          "material": "painted white-and-navy hull with warm cabin portholes",
+          "excludeFromRoomBackdrop": true
+        }
+      }
+    },
+    "ferry": {
+      "description": "Wide panoramic outer weather deck of a lit coastal passenger ferry at night with cabin portholes aft, midship iron capstan, and helm switch bulkhead forward",
+      "styleOverrides": {
+        "lighting": "Warm interior cabin spill from portholes mingling with crisp harbor floodlight highlights on wet painted deck planking"
+      },
+      "elements": {
+        "exit_ferry_gangplank": {
+          "description": "Boarded timber gangplank doorway on the aft-left rail leading back down onto the harbor dock",
+          "material": "weathered oak deck planks and steel hinge plate"
+        },
+        "portholes": {
+          "description": "Row of warm-lit brass cabin porthole windows along the forward passenger bulkhead",
+          "material": "tarnished brass frames over frosted cabin glass"
+        },
+        "deck_capstan": {
+          "description": "Heavy bolted iron mooring capstan drum rising from the midship deck planking",
+          "material": "salt-worn cast iron"
+        },
+        "ferry_deck_post": {
+          "description": "Steel foredeck guardrail stanchion post rising along the near deck edge for walk-behind depth occlusion",
+          "material": "painted steel stanchion"
+        },
+        "win_switch": {
+          "description": "Green-lit industrial brass helm departure switch panel mounted on the forward starboard bulkhead",
+          "material": "enameled steel box with green indicator toggle"
+        }
+      }
+    },
+    "studio": {
+      "description": "Flat architectural 2D side-view interior of a cozy modern apartment studio with muted cream plaster walls, straight horizontal ceiling and floor lines, rich reddish-brown hardwood planks, dark antique wooden cabinet on the left-back wall, tall 5-shelf wooden bookcase in the center, glass coffee table, and cream sofa on the far right",
+      "styleOverrides": {
+        "camera": "16:9 flat architectural side-view adventure room, straight horizontal ceiling and floor lines, shallow 1-point perspective matching the layout guide PNG exactly (no wide-angle or fisheye lens curvature)",
+        "lighting": "Warm evening indoor recessed ceiling spotlights casting soft muted pools on off-white walls, warm mahogany floor reflections, and crisp grounded contact shadows",
+        "paletteNotes": "Keep off-white walls subtly muted warm cream/taupe and keep the center floor uncluttered so foreground characters and interactive props remain immediately readable",
+        "extraPrompt": "Keep the wooden desk surface clear of loose keyboards so the pickup sprite layers cleanly on top. Use any supplied studio photos strictly as furniture and color reference while keeping walls, doorframes, shelves, and floorboards ruler-straight to match the layout blockout.",
+        "appendNegativeRules": [
+          "no fisheye or curved panorama distortion",
+          "do not draw a keyboard on the desk"
+        ]
+      },
+      "elements": {
+        "desk": {
+          "description": "Foreground left sturdy walnut studio desk with clean wooden tabletop and angled bevel edges",
+          "material": "warm polished walnut wood"
+        },
+        "studio_fg_desk": {
+          "description": "Foreground left sturdy walnut studio desk sprite layer for walk-behind depth occlusion",
+          "material": "warm polished walnut wood",
+          "excludeFromRoomBackdrop": true
+        },
+        "notebook": {
+          "description": "Tan spiral-bound notebook resting near the back-left edge of the foreground studio desk",
+          "excludeFromRoomBackdrop": true
+        },
+        "door_to_shed": {
+          "description": "Tall dark walnut framed open doorway on the back-left wall leading into a shadowed hallway",
+          "material": "dark stained wood doorframe"
+        },
+        "studio_tv": {
+          "description": "Wide dark wooden TV console cabinet supporting a matte black flat-screen television and horizontal soundbar",
+          "material": "warm stained hardwood console and matte black electronics"
+        },
+        "studio_window": {
+          "description": "Tall floor-to-ceiling window on the right wall with a smooth white roller blind lowered almost to the wooden sill, showing dark night outside at the bottom strip",
+          "material": "matte off-white fabric roller blind over dark night window glass"
+        },
+        "keyboard": {
+          "description": "Compact black wireless mechanical keyboard angled on the foreground left desk",
+          "excludeFromRoomBackdrop": true
+        }
+      }
+    }
+  },
+  "items": {
+    "rusty_key": {
+      "description": "Old tarnished brass locker key encrusted with dried sea salt and patina, bold readable silhouette",
+      "sizeHint": "44x44",
+      "styleOverrides": {
+        "camera": "Clean 2D inventory item icon, angled slightly diagonally for instant silhouette recognition, centered",
+        "lighting": "Even crisp studio top-left highlight and subtle underside rim",
+        "aspectRatio": "1:1",
+        "targetSize": {
+          "width": 88,
+          "height": 88
+        },
+        "negativeRules": [
+          "no room background",
+          "no hands",
+          "no text labels or borders"
+        ]
+      }
+    },
+    "padlock_key": {
+      "description": "Clean small steel padlock key with brushed silver sheen and tagged key bow (no readable lettering)",
+      "sizeHint": "44x44",
+      "styleOverrides": {
+        "camera": "Clean 2D inventory item icon, angled diagonally, centered",
+        "lighting": "Crisp cool steel rim lighting",
+        "aspectRatio": "1:1",
+        "targetSize": {
+          "width": 88,
+          "height": 88
+        },
+        "negativeRules": [
+          "no room background",
+          "no hands",
+          "no readable engraved letters"
+        ]
+      }
+    },
+    "fuse": {
+      "description": "Heavy-duty 30A cylindrical glass tube fuse with copper-brass end caps and visible glowing blue filament inside",
+      "sizeHint": "44x44",
+      "styleOverrides": {
+        "camera": "Clean 2D inventory item icon, centered",
+        "lighting": "Crisp glass specular sheen and cyan inner tint",
+        "aspectRatio": "1:1",
+        "targetSize": {
+          "width": 88,
+          "height": 88
+        },
+        "negativeRules": [
+          "no room background",
+          "no hands",
+          "no text labels"
+        ]
+      }
+    },
+    "oil_can": {
+      "description": "Classic dented golden-yellow tin oil can with curved handle and long slender brass spout",
+      "sizeHint": "44x44",
+      "styleOverrides": {
+        "camera": "Clean 2D side-profile inventory item icon, centered",
+        "lighting": "Warm studio highlight on brushed tin",
+        "aspectRatio": "1:1",
+        "targetSize": {
+          "width": 88,
+          "height": 88
+        },
+        "negativeRules": [
+          "no room background",
+          "no hands",
+          "no text labels"
+        ]
+      }
+    },
+    "flashlight": {
+      "description": "Chunky retro yellow-amber industrial harbor lantern flashlight with rounded metal bezel and front glass lens",
+      "sizeHint": "96x44",
+      "styleOverrides": {
+        "camera": "Clean 2D horizontal/3-quarter inventory item icon fitting wide slot, centered",
+        "lighting": "Bright studio top highlight with faint lens reflection",
+        "aspectRatio": "2:1",
+        "targetSize": {
+          "width": 192,
+          "height": 88
+        },
+        "negativeRules": [
+          "no room background",
+          "no hands",
+          "no text labels"
+        ]
+      }
+    },
+    "keyboard": {
+      "description": "Compact retro dark charcoal mechanical computer keyboard with crisp sculpted keycaps",
+      "sizeHint": "96x44",
+      "styleOverrides": {
+        "camera": "Clean 2D top-3/4 inventory item icon fitting wide slot, centered",
+        "lighting": "Even crisp studio top-left highlight and subtle keycap edge rim",
+        "aspectRatio": "2:1",
+        "targetSize": {
+          "width": 192,
+          "height": 88
+        },
+        "negativeRules": [
+          "no room background",
+          "no hands",
+          "no text labels"
+        ]
+      }
+    }
+  },
+  "actors": {
+    "sam": {
+      "description": "Sam, lean harbor technician in dark navy rain jacket, knitted watch cap, rolled jeans, and work boots; expressive retro adventure character proportions",
+      "styleOverrides": {
+        "camera": "Full-body character sprite poses on solid neutral chroma backdrop, clean readable outline",
+        "lighting": "Soft neutral character key lighting from top-left with subtle moonlight rim",
+        "aspectRatio": "1:1",
+        "targetSize": {
+          "width": 256,
+          "height": 256
+        },
+        "negativeRules": [
+          "no scenery background",
+          "no floor shadows baked outside feet",
+          "no text or UI"
+        ]
+      }
+    },
+    "sarah": {
+      "description": "Sarah, harbor night watch keeper wearing rust-orange weatherproof parka, wool beanie, and rubber deck boots; sturdy practical silhouette",
+      "styleOverrides": {
+        "camera": "Full-body character sprite poses on solid neutral chroma backdrop, clean readable outline",
+        "lighting": "Soft neutral character key lighting from top-left with cool harbor rim",
+        "aspectRatio": "1:1",
+        "targetSize": {
+          "width": 256,
+          "height": 256
+        },
+        "negativeRules": [
+          "no scenery background",
+          "no floor shadows baked outside feet",
+          "no text or UI"
+        ]
+      }
+    }
+  }
+}
